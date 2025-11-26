@@ -1,0 +1,19 @@
+mode = input().strip()
+N = int(input())
+r1 = input().strip()
+r2 = input().strip()
+r3 = input().strip()
+msg = input().strip()
+
+res = ""
+for i, c in enumerate(msg):
+    s = (N + i) % 26
+    if mode == "ENCODE":
+        x = chr((ord(c) - 65 + s) % 26 + 65)
+        x = r3[ord(r2[ord(r1[ord(x)-65])-65])-65]
+    else:
+        x = chr(r1.index(chr(r2.index(chr(r3.index(c)+65))+65))+65)
+        x = chr((ord(x) - 65 - s) % 26 + 65)
+    res += x
+
+print(res)
